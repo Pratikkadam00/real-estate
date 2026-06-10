@@ -34,11 +34,18 @@ export function SiteFooter() {
           <h2 className="mb-4 text-sm font-semibold">Company</h2>
           <div className="grid gap-3">
             {navItems.map((item) => (
-              <Link key={item.href} href={item.href} className="text-sm text-muted-foreground transition hover:text-foreground">
+              <Link
+                key={item.href}
+                href={item.href}
+                className="w-fit text-sm text-muted-foreground transition-all duration-300 hover:translate-x-1 hover:text-foreground"
+              >
                 {item.label}
               </Link>
             ))}
-            <Link href="/privacy" className="text-sm text-muted-foreground transition hover:text-foreground">
+            <Link
+              href="/privacy"
+              className="w-fit text-sm text-muted-foreground transition-all duration-300 hover:translate-x-1 hover:text-foreground"
+            >
               Privacy/GDPR
             </Link>
           </div>

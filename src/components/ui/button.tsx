@@ -7,17 +7,22 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-sm px-5 py-2.5 text-sm font-semibold transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4",
+  "inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-sm px-5 py-2.5 text-sm font-semibold outline-none transition duration-300 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background aria-invalid:border-destructive aria-invalid:ring-destructive/30 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         default:
-          "bg-white text-black shadow-[0_0_40px_rgba(0,87,255,0.18)] hover:bg-[#E5E5E5]",
+          "btn-shine bg-white text-black shadow-[0_0_40px_rgba(0,87,255,0.18)] hover:bg-[#E5E5E5]",
+        destructive:
+          "bg-destructive text-destructive-foreground shadow-[0_0_32px_rgba(220,38,38,0.18)] hover:bg-destructive/90 focus-visible:ring-destructive/40",
+        outline:
+          "border border-white/15 bg-transparent text-foreground hover:border-white/30 hover:bg-white/[0.05] hover:text-white",
         secondary:
-          "border border-white/10 bg-white/[0.035] text-[#E5E5E5] backdrop-blur-xl hover:border-white/20 hover:bg-white/[0.07]",
+          "btn-shine btn-shine-light border border-white/10 bg-white/[0.035] text-[#E5E5E5] backdrop-blur-xl hover:border-white/20 hover:bg-white/[0.07]",
         ghost: "text-foreground hover:bg-secondary/70",
+        link: "text-[#E5E5E5] underline-offset-4 hover:underline",
         premium:
-          "border border-white bg-white text-black shadow-[0_0_54px_rgba(0,87,255,0.22)] hover:bg-[#E5E5E5]"
+          "btn-shine border border-white bg-white text-black shadow-[0_0_54px_rgba(0,87,255,0.22)] hover:bg-[#E5E5E5]"
       },
       size: {
         default: "h-11",

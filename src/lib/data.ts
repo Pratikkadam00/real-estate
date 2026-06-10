@@ -6,7 +6,7 @@ export const site = {
   phone: "+1 (646) 555-0198",
   whatsapp: "https://wa.me/16465550198",
   description:
-    "Veloriq is a revenue operations partner for high-performing real estate teams, helping brokerages respond faster, recover more enquiries, reduce admin workload, and deliver a premium client experience from first contact to close."
+    "Veloriq is the revenue operating layer for premium real estate teams. We answer every enquiry in seconds, recover buyers your agents never had time to chase, keep the CRM management-grade, and protect the client experience from first contact to close."
 };
 
 export const navItems = [
@@ -19,10 +19,10 @@ export const navItems = [
 ];
 
 export const trustStats = [
-  { label: "Avg lead response", value: "0.4s", detail: "from new enquiry to qualified acknowledgement" },
-  { label: "Workflow monitoring", value: "99.9%", detail: "live routing, reminders, and exception alerts" },
-  { label: "Revenue leakage mapped", value: "$42k", detail: "average monthly exposure from slow response" },
-  { label: "Tracked operating ROI", value: "12.4x", detail: "modelled across active deal-flow programs" }
+  { label: "Avg lead response", value: "0.4s", detail: "while the industry average sits at 3+ hours" },
+  { label: "Workflow uptime", value: "99.9%", detail: "routing, reminders, and exception alerts that never sleep" },
+  { label: "Leakage we typically find", value: "$42k", detail: "per month, hiding in slow replies and dropped follow-ups" },
+  { label: "Tracked operating ROI", value: "12.4x", detail: "measured against fees across active deal-flow programs" }
 ];
 
 export const logos = [
@@ -136,17 +136,17 @@ export const processSteps = [
   {
     title: "Revenue & Workflow Audit",
     description:
-      "We map portals, CRM behavior, WhatsApp handoffs, response delays, lead leakage, and the client moments that most affect conversion."
+      "We trace every enquiry from portal to close and put a number on each leak: slow replies, dropped follow-ups, no-show viewings, stale CRM records. You see what inaction costs before you commit to anything."
   },
   {
     title: "Operating Layer Deployment",
     description:
-      "We connect the response, routing, qualification, scheduling, reporting, and escalation workflows your team needs to move faster."
+      "Response, qualification, routing, scheduling, and reporting go live around your existing CRM in 10-30 days, written in your brand's tone rather than a template."
   },
   {
     title: "Monthly Performance Optimisation",
     description:
-      "We monitor conversion, tune messaging, improve handoffs, and compound the operating gains every month."
+      "Every month we review conversion data, tighten messaging, and re-tune handoffs so the gains compound: faster replies, more booked viewings, cleaner pipeline."
   }
 ];
 

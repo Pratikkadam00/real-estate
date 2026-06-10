@@ -9,6 +9,7 @@ out
 *.tsbuildinfo
 .next-dev.*
 .tools
+.claude
 test-results
 playwright-report
 tests/reports

@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 
 import { Reveal } from "@/components/motion/reveal";
+import { Stagger, StaggerItem } from "@/components/motion/stagger";
 import { Button } from "@/components/ui/button";
 import { caseStudies } from "@/lib/data";
 
@@ -32,11 +33,11 @@ export function CaseStudiesSection({ compact = false }: { compact?: boolean }) {
           ) : null}
         </Reveal>
 
-        <div className="grid gap-5 lg:grid-cols-3">
-          {cases.map((study, index) => (
-            <Reveal key={study.client} delay={index * 0.05}>
+        <Stagger className="grid gap-5 lg:grid-cols-3">
+          {cases.map((study) => (
+            <StaggerItem key={study.client} className="h-full">
               <motion.article
-                className="glass-card h-full rounded-sm border border-white/10 p-6"
+                className="glass-card h-full rounded-sm border border-white/10 p-6 transition-colors duration-300 hover:border-[#0057FF]/30"
                 whileHover={{ y: -6 }}
                 transition={{ duration: 0.25 }}
               >
@@ -82,9 +83,9 @@ export function CaseStudiesSection({ compact = false }: { compact?: boolean }) {
                   &ldquo;{study.quote}&rdquo;
                 </blockquote>
               </motion.article>
-            </Reveal>
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
       </div>
     </section>
   );

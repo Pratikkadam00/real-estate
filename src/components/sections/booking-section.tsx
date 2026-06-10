@@ -1,7 +1,8 @@
 "use client";
 
-import { type FormEvent, useEffect, useRef, useState } from "react";
+import { type FormEvent, useState } from "react";
 import { CalendarDays, CheckCircle2, Clock, Send } from "lucide-react";
+import { toast } from "sonner";
 
 import { Reveal } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
@@ -14,22 +15,7 @@ const slots = ["Tue 10:30", "Wed 14:00", "Thu 09:15", "Fri 16:30"];
 const FORM_TIMEOUT_MS = 10_000;
 
 export function BookingSection({ compact = false }: { compact?: boolean }) {
-  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
-  const resetTimeoutRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (resetTimeoutRef.current) window.clearTimeout(resetTimeoutRef.current);
-    };
-  }, []);
-
-  const scheduleStatusReset = (delay: number) => {
-    if (resetTimeoutRef.current) window.clearTimeout(resetTimeoutRef.current);
-    resetTimeoutRef.current = window.setTimeout(() => {
-      setStatus("idle");
-      resetTimeoutRef.current = null;
-    }, delay);
-  };
+  const [status, setStatus] = useState<"idle" | "sending">("idle");
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -51,13 +37,16 @@ export function BookingSection({ compact = false }: { compact?: boolean }) {
 
       if (!response.ok) throw new Error("Lead submission failed");
       form.reset();
-      setStatus("success");
-      scheduleStatusReset(3800);
+      toast.success("Message sent", {
+        description: "Your access request was received. Veloriq will respond with the next step."
+      });
     } catch {
-      setStatus("error");
-      scheduleStatusReset(4800);
+      toast.error("Message not sent", {
+        description: "Please try again, or contact Veloriq directly on WhatsApp."
+      });
     } finally {
       window.clearTimeout(timeout);
+      setStatus("idle");
     }
   };
 
@@ -170,6 +159,11 @@ export function BookingSection({ compact = false }: { compact?: boolean }) {
                     <button
                       key={slot}
                       type="button"
+                      onClick={() =>
+                        toast("Priority slot requested", {
+                          description: `${slot} is on hold. Complete the access request and the desk will confirm by email.`
+                        })
+                      }
                       className="rounded-sm border border-white/10 bg-secondary/55 px-3 py-3 text-sm transition hover:border-[#0057FF]/40 hover:text-[#E5E5E5]"
                     >
                       <Clock className="mx-auto mb-2 size-4" />
@@ -181,29 +175,6 @@ export function BookingSection({ compact = false }: { compact?: boolean }) {
             ) : null}
           </div>
         </Reveal>
-      </div>
-      <div
-        role="status"
-        aria-live="polite"
-        className={`fixed right-5 top-24 z-50 w-[min(360px,calc(100vw-2.5rem))] rounded-sm border bg-[#0A0A0A]/95 p-4 shadow-[0_0_44px_rgba(0,87,255,0.14)] backdrop-blur-xl transition duration-300 ${
-          status === "success" || status === "error"
-            ? "translate-x-0 opacity-100"
-            : "pointer-events-none translate-x-6 opacity-0"
-        } ${status === "success" ? "border-[#0057FF]/35" : "border-red-400/35"}`}
-      >
-        <div className="flex gap-3">
-          <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-[#E5E5E5]" />
-          <div>
-            <p className="text-sm font-semibold text-white">
-              {status === "success" ? "Message sent" : "Message not sent"}
-            </p>
-            <p className="mt-1 text-sm leading-6 text-muted-foreground">
-              {status === "success"
-                ? "Your access request was received. Veloriq will respond with the next step."
-                : "Please try again, or contact Veloriq directly on WhatsApp."}
-            </p>
-          </div>
-        </div>
       </div>
     </section>
   );

@@ -3,18 +3,26 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform
+} from "framer-motion";
 import {
   ArrowRight,
   CalendarCheck,
   Gauge,
   MessageSquareText,
-  Play,
   ShieldCheck,
+  TrendingUp,
   Zap
 } from "lucide-react";
 
-import { AnimatedCounter } from "@/components/motion/animated-counter";
+import { TextReveal } from "@/components/motion/text-reveal";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
@@ -173,22 +181,61 @@ function LiveConciergeThread() {
 }
 
 export function HeroSection() {
+  const prefersReducedMotion = useReducedMotion();
+  const { scrollY } = useScroll();
+  const parallaxY = useTransform(scrollY, [0, 900], [0, prefersReducedMotion ? 0 : 110]);
+  const watermarkY = useTransform(scrollY, [0, 900], [0, prefersReducedMotion ? 0 : 60]);
+
+  const rawTiltX = useMotionValue(0);
+  const rawTiltY = useMotionValue(0);
+  const tiltX = useSpring(rawTiltX, { stiffness: 150, damping: 22 });
+  const tiltY = useSpring(rawTiltY, { stiffness: 150, damping: 22 });
+
+  const handleTilt = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (prefersReducedMotion || event.pointerType !== "mouse") return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const px = (event.clientX - rect.left) / rect.width - 0.5;
+    const py = (event.clientY - rect.top) / rect.height - 0.5;
+    rawTiltY.set(px * 3.5);
+    rawTiltX.set(-py * 2.5);
+  };
+
+  const resetTilt = () => {
+    rawTiltX.set(0);
+    rawTiltY.set(0);
+  };
+
   return (
     <section className="relative min-h-[88svh] overflow-hidden pt-16">
-      <Image
-        src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=85"
-        alt="Luxury modern real estate residence at dusk"
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover"
-      />
+      <motion.div className="absolute inset-0 scale-[1.08]" style={{ y: parallaxY }}>
+        <Image
+          src="/images/hero-residence.jpg"
+          alt="Luxury modern real estate residence at dusk"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
+      </motion.div>
       <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,5,5,0.96)_0%,rgba(5,5,5,0.86)_48%,rgba(5,5,5,0.64)_100%)]" />
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,5,5,0)_0%,rgba(5,5,5,0.78)_82%,#050505_100%)]" />
-      <div className="absolute left-[-12%] top-[-18%] h-[42%] w-[46%] bg-[#0057FF]/15 blur-[120px]" />
-      <div className="absolute bottom-[-18%] right-[-12%] h-[42%] w-[46%] bg-white/[0.06] blur-[120px]" />
+      <div className="aurora absolute left-[-12%] top-[-18%] h-[42%] w-[46%] bg-[#0057FF]/15 blur-[120px]" />
+      <div className="aurora-reverse absolute bottom-[-18%] right-[-12%] h-[42%] w-[46%] bg-white/[0.06] blur-[120px]" />
       <div className="luxury-grid absolute inset-0 opacity-45" />
       <div className="noise" />
+
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-12 select-none overflow-hidden md:top-8"
+        style={{ y: watermarkY }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1.6, ease: "easeOut", delay: 0.15 }}
+      >
+        <p className="luxury-heading w-full bg-[linear-gradient(180deg,rgba(255,255,255,0.075),rgba(255,255,255,0.015))] bg-clip-text text-center text-[clamp(5rem,16.5vw,16rem)] font-semibold leading-none tracking-[-0.02em] text-transparent">
+          VELORIQ
+        </p>
+      </motion.div>
 
       {particleIndexes.map((index) => (
         <motion.span
@@ -214,33 +261,35 @@ export function HeroSection() {
 
       <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:px-8">
         <div>
-          <Badge className="mb-6 border-white/10 bg-white/[0.04] text-[#E5E5E5] backdrop-blur-xl">
-            <span className="mr-2 size-2 bg-[#0057FF] shadow-[0_0_18px_rgba(0,87,255,0.9)]" /> Operating layer live for Q3 2026
-          </Badge>
-          <motion.h1
-            className="max-w-5xl text-5xl font-semibold leading-[0.95] text-white md:text-7xl lg:text-8xl"
-            initial={{ opacity: 0, y: 22 }}
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           >
-            The Operating Layer <br />
-            <span className="text-gradient">For Elite Real Estate.</span>
-          </motion.h1>
+            <Badge className="mb-6 border-white/10 bg-white/[0.04] text-[#E5E5E5] backdrop-blur-xl">
+              <span className="mr-2 size-2 animate-pulse bg-[#0057FF] shadow-[0_0_18px_rgba(0,87,255,0.9)]" /> Now onboarding Q3 2026 partners
+            </Badge>
+          </motion.div>
+          <h1 className="max-w-5xl text-5xl font-semibold leading-[0.95] text-white md:text-7xl lg:text-8xl">
+            <TextReveal text="The Operating Layer" delay={0.05} /> <br />
+            <TextReveal text="For Elite Real Estate." wordClassName="text-gradient" delay={0.28} />
+          </h1>
           <motion.p
             className="mt-7 max-w-2xl text-lg leading-8 text-zinc-400 md:text-xl"
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.12, duration: 0.75 }}
+            transition={{ delay: 0.5, duration: 0.75 }}
           >
-            Veloriq helps high-performing brokerages respond faster, qualify serious buyers,
-            schedule viewings, and keep every client handoff moving with executive-level control.
+            Serious buyers decide in minutes. The average brokerage replies in hours.
+            Veloriq answers in 0.4 seconds &mdash; qualifying intent, booking viewings, and
+            protecting every deal your agents have not had time to touch.
           </motion.p>
 
           <motion.div
             className="mt-8 flex flex-col gap-3 sm:flex-row"
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: 0.7 }}
+            transition={{ delay: 0.62, duration: 0.7 }}
           >
             <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }}>
               <Button asChild size="lg" variant="premium">
@@ -252,7 +301,7 @@ export function HeroSection() {
             <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }}>
               <Button asChild size="lg" variant="secondary" className="bg-black/[0.35] text-white hover:bg-white/10">
                 <Link href="/case-studies">
-                  <Play /> Watch Deal-Flow Demo
+                  <TrendingUp /> See Client Results
                 </Link>
               </Button>
             </motion.div>
@@ -260,33 +309,20 @@ export function HeroSection() {
 
           <div className="mt-10 grid max-w-2xl gap-3 sm:grid-cols-3">
             {[
-              ["Response", 0.4, "s"],
-              ["Monthly leads", 1240, ""],
-              ["ROI tracked", 12.4, "x"]
-            ].map(([label, value, suffix]) => (
-              <div key={label} className="glass-panel rounded-sm p-4">
-                <p className="technical text-xs uppercase text-zinc-500">{label}</p>
-                <p className="metric-number mt-2 text-2xl font-semibold text-white">
-                  {Number(value) < 1 ? Number(value).toFixed(1) : <AnimatedCounter value={Number(value)} startOnMount />}
-                  {String(suffix)}
-                </p>
-              </div>
-            ))}
-            {[
               ["Avg. Response Time", "0.4s"],
               ["Qualified Leads", "1,240"],
               ["ROI Tracking", "12.4x"]
             ].map(([label, value], index) => (
               <motion.div
                 key={label}
-                className="glass-panel p-4"
+                className="glass-panel rounded-sm p-4"
                 initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 0.84, y: 0 }}
-                transition={{ delay: 0.45 + index * 0.05, duration: 0.6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.72 + index * 0.07, duration: 0.6 }}
               >
                 <p className="technical text-[10px] uppercase text-zinc-500">Live Data</p>
                 <p className="mt-1 text-xs text-zinc-400">{label}</p>
-                <p className="metric-number mt-1 text-lg text-white">{value}</p>
+                <p className="metric-number mt-2 text-2xl font-semibold text-white">{value}</p>
               </motion.div>
             ))}
           </div>
@@ -297,6 +333,9 @@ export function HeroSection() {
           initial={{ opacity: 0, scale: 0.96, y: 24 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ delay: 0.28, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          style={{ rotateX: tiltX, rotateY: tiltY, transformPerspective: 1400 }}
+          onPointerMove={handleTilt}
+          onPointerLeave={resetTilt}
         >
           <div className="glow-border rounded-lg">
             <div className="glass-panel flex flex-col overflow-hidden rounded-lg lg:min-h-[890px] xl:min-h-[930px]">

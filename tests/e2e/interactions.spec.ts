@@ -51,5 +51,7 @@ test("booking form posts to API and shows right-side success toast", async ({ pa
   await page.getByLabel(/I agree to be contacted/).check();
   await page.getByRole("button", { name: /Request Partnership Access/ }).click();
 
-  await expect(page.getByRole("status")).toContainText("Message sent");
+  const toast = page.locator("[data-sonner-toast][data-type='success']");
+  await expect(toast).toContainText("Message sent");
+  await expect(toast).toContainText("Your access request was received");
 });

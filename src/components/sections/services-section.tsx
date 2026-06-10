@@ -14,6 +14,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 
 import { Reveal } from "@/components/motion/reveal";
+import { Stagger, StaggerItem } from "@/components/motion/stagger";
 import { Button } from "@/components/ui/button";
 import { services } from "@/lib/data";
 import { cn } from "@/lib/utils";
@@ -27,18 +28,19 @@ export function ServicesSection({ compact = false }: { compact?: boolean }) {
     <section className="relative overflow-hidden py-20">
       <div className="luxury-grid absolute inset-0 opacity-35" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal className="mb-12 max-w-3xl">
+        <Reveal blur className="mb-12 max-w-3xl">
           <p className="technical mb-3 text-sm font-semibold uppercase text-zinc-500">Private operating programs</p>
           <h2 className="text-3xl font-semibold md:text-5xl">
             Revenue modules for the moments where deal flow leaks.
           </h2>
           <p className="mt-5 text-lg leading-8 text-muted-foreground">
-            We design around business outcomes: fewer missed leads, cleaner handoffs, more qualified viewings,
-            stronger vendor confidence, and less manual follow-up.
+            Every module exists because somewhere a serious buyer went cold, a viewing slipped,
+            or a vendor lost confidence. We engineer those moments out of your pipeline &mdash;
+            and put a number on each one we close.
           </p>
         </Reveal>
 
-        <div className="grid auto-rows-[minmax(220px,auto)] gap-4 md:grid-cols-4">
+        <Stagger stagger={0.07} className="grid auto-rows-[minmax(220px,auto)] gap-4 md:grid-cols-4">
           {visibleServices.map((service, index) => {
             const Icon = icons[index];
             const spanClass =
@@ -49,15 +51,15 @@ export function ServicesSection({ compact = false }: { compact?: boolean }) {
                   : "md:col-span-1";
 
             return (
-              <Reveal key={service.title} delay={index * 0.05} className={cn("h-full", spanClass)}>
+              <StaggerItem key={service.title} className={cn("h-full", spanClass)}>
                 <motion.article
-                  className="group glass-card flex h-full flex-col justify-between overflow-hidden rounded-sm border border-white/10 p-6 transition"
+                  className="group glass-card flex h-full flex-col justify-between overflow-hidden rounded-sm border border-white/10 p-6 transition-colors duration-300 hover:border-[#0057FF]/30"
                   whileHover={{ y: -6 }}
                   transition={{ duration: 0.25 }}
                 >
                   <div>
-                    <div className="mb-6 flex size-11 items-center justify-center rounded-sm border border-white/10 bg-white/[0.035] text-[#E5E5E5]">
-                      <Icon className="size-5" />
+                    <div className="mb-6 flex size-11 items-center justify-center rounded-sm border border-white/10 bg-white/[0.035] text-[#E5E5E5] transition-all duration-300 group-hover:border-[#0057FF]/40 group-hover:bg-[#0057FF]/10 group-hover:text-white">
+                      <Icon className="size-5 transition-transform duration-300 group-hover:scale-110" />
                     </div>
                     <h3 className={cn("font-semibold", service.size === "large" ? "text-3xl md:text-4xl" : "text-xl")}>
                       {service.title}
@@ -75,10 +77,10 @@ export function ServicesSection({ compact = false }: { compact?: boolean }) {
                     </div>
                   </div>
                 </motion.article>
-              </Reveal>
+              </StaggerItem>
             );
           })}
-        </div>
+        </Stagger>
 
         {compact ? (
           <Reveal className="mt-10">

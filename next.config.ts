@@ -8,13 +8,7 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: isDevelopment,
     formats: ["image/avif", "image/webp"],
-    minimumCacheTTL: 86_400,
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com"
-      }
-    ]
+    minimumCacheTTL: 86_400
   }
 };
 
